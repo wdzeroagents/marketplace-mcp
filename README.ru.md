@@ -40,7 +40,11 @@ MCP-сервер для аккаунтов покупателей Ozon, Wildberr
     uv run playwright install --with-deps chromium
     uv run python -m marketplace_mcp
 
-Для Docker:
+Для запуска опубликованного Docker-образа:
+
+    docker run -i --rm --shm-size=1g -v /opt/marketplace-mcp:/data ghcr.io/wdzeroagents/marketplace-mcp:2.0.1
+
+Чтобы собрать и запустить образ из этого репозитория:
 
     docker build -t marketplace-mcp .
     docker run -i --rm --shm-size=1g -v /opt/marketplace-mcp:/data marketplace-mcp

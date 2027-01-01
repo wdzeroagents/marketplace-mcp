@@ -10,6 +10,12 @@ Notable changes are documented here. The format follows
 - `marketplace_capabilities()` exposes the stable cross-marketplace capability
   contract and exact adapter-specific tool names.
 
+## [2.0.1]
+
+### Fixed
+- Restored Docker startup by ensuring the entrypoint uses LF line endings.
+  The published 2.0.0 image failed before starting the server.
+
 ## [2.0.0] - 2026-10-20
 
 ### Changed

@@ -40,7 +40,11 @@ For local development, install dependencies and Chromium, then start the server:
     uv run playwright install --with-deps chromium
     uv run python -m marketplace_mcp
 
-For Docker:
+To run the published Docker image:
+
+    docker run -i --rm --shm-size=1g -v /opt/marketplace-mcp:/data ghcr.io/wdzeroagents/marketplace-mcp:2.0.1
+
+To build and run the image from this checkout:
 
     docker build -t marketplace-mcp .
     docker run -i --rm --shm-size=1g -v /opt/marketplace-mcp:/data marketplace-mcp
