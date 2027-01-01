@@ -200,4 +200,3 @@ Pay-on-delivery avoids the whole thing.
 written to be relayed to a person. A failure never arrives as an empty result: a
 502 or a timeout raises, because "no orders" and "Ozon did not answer" are
 different answers.
-
