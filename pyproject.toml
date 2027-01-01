@@ -1,6 +1,6 @@
 [project]
 name = "marketplace-mcp"
-version = "2.0.0"
+version = "2.0.1"
 description = "Model Context Protocol server with Ozon, Wildberries, and Yandex Market buyer adapters."
 readme = "README.md"
 license = { text = "MIT" }
