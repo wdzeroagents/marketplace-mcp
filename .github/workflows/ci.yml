@@ -10,6 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Reject CRLF in tracked text files
+        run: |
+          if git grep -Il $'\r$' -- .; then
+            exit 1
+          else
+            test "$?" -eq 1
+          fi
       - uses: astral-sh/setup-uv@v3
         with:
           version: "0.13.1"
@@ -21,3 +28,15 @@ jobs:
       - run: uv run pytest
       - name: Build Docker image
         run: docker build --tag marketplace-mcp:test .
+      - name: Smoke test Docker entrypoint
+        run: |
+          id=$(docker run -d --network none --shm-size=1g -e MARKETPLACE_TRANSPORT=http marketplace-mcp:test)
+          trap 'docker rm -fv "$id" >/dev/null' EXIT
+          for attempt in {1..30}; do
+            if docker exec "$id" python -c 'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8084/metrics", timeout=2)' 2>/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          docker logs "$id"
+          exit 1

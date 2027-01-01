@@ -6,6 +6,9 @@ Notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- Normalize line endings so Linux can execute the Docker entrypoint.
+
 ### Added
 - `marketplace_capabilities()` exposes the stable cross-marketplace capability
   contract and exact adapter-specific tool names.
